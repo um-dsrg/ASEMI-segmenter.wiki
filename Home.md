@@ -6,6 +6,9 @@ This wiki provides information about the program together with user guides. The 
 
 The following links take you to explanations of the different commands and input formats of the program:
 
+*  [The basics](the-basics): General introduction to segmentation and how this program works.
+   *  [Checkpoint files](checkpoint-files): How commands can continue from where they left off in case of interruption.
+   *  [Log files](log-files): How commands keep a log of their activity in a text file.
 *  [Preprocess command](preprocess-command): Preprocess the tomograph volume into a format that can be used by the other commands.
    *  [Volume format](volume-format): What this command expects to see as a volume.
    *  [Preprocess configuration](preprocess-configuration): How to configure the preprocess command.
