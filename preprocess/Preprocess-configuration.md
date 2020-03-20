@@ -1,4 +1,4 @@
-Preprocessing performs 3 functions: turning a stack of images into a 3D array, downscaling the array by half for a number of times, and producing a hash of each slice for searching. Producing the full sized 3D array is not configurable but the other functions are. Configuration consists of either a JSON file or a Python dictionary. Here is an example of a preprocess configuration:
+Preprocessing performs 3 functions: turning a stack of images into a 3D array, downscaling the array by half for a number of times, and producing a hash of each slice for searching. The 3 functions can be configured using either a JSON file or a Python dictionary (programmatically). Here is an example of a preprocess configuration:
 
 ```json
 {

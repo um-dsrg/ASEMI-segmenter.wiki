@@ -6,21 +6,25 @@ This wiki provides information about the program together with user guides. The 
 
 The following links take you to explanations of the different commands and input formats of the program:
 
-*  [The basics](the-basics): General introduction to segmentation and how this program works.
-   *  [Checkpoint files](checkpoint-files): How commands can continue from where they left off in case of interruption.
-   *  [Log files](log-files): How commands keep a log of their activity in a text file.
-*  [Preprocess command](preprocess-command): Preprocess the tomograph volume into a format that can be used by the other commands.
-   *  [Volume format](volume-format): What this command expects to see as a volume.
-   *  [Preprocess configuration](preprocess-configuration): How to configure the preprocess command.
-   *  [Preprocessed volume format](preprocessed-volume-format): What the resulting output file consists of.
-*  [Train command](train-command): Train the segmenter using examples of manually labelled slices from the volume.
-   *  [Dataset format](dataset-format): What this command expects to see in manually labelled slices.
-   *  [Train configuration](train-configuration): How to configure the train command.
-   *  [Trained model format](trained-model-format): What the resulting output model file consists of.
-*  [Evaluate command](evaluate-command): Evaluate the trained segmenter using manually labelled slices as reference.
-   *  [Evaluation result format](evaluation-result-format): What the results consist of.
-*  [Segment command](segment-command): Segment a volume using a trained segmentation model.
-   *  [Segmented volume format](segmented-volume-format): What the resulting segmentation consists of.
+*  [General information](general/general-information): General introduction to segmentation and how this program works.
+   *  [Log files](general/log-files): How commands keep a log of their activity in a text file.
+*  [Preprocess command](preprocess/preprocess-command): Preprocess the tomograph volume into a format that can be used by the other commands.
+   *  [Volume format](preprocess/volume-format): What this command expects to see as a volume.
+   *  [Preprocess configuration](preprocess/preprocess-configuration): How to configure the preprocess command.
+*  [Train command](train/train-command): Train the segmenter using examples of manually labelled slices from the volume.
+   *  [Dataset format](train/dataset-format): What this command expects to see in manually labelled slices.
+   *  [Train configuration](train/train-configuration): How to configure the train command.
+*  [Evaluate command](evaluate/evaluate-command): Evaluate the trained segmenter using manually labelled slices as reference.
+   *  [Evaluation result format](evaluate/evaluation-result-format): What the results consist of.
+*  [Segment command](segment/segment-command): Segment a volume using a trained segmentation model.
+   *  [Segmented volume format](segment/segmented-volume-format): What the resulting segmentation consists of.
+
+# Technical documentation
+
+*  [Checkpoint files](general/checkpoint-files): How commands can continue from where they left off in case of interruption.
+*  [Preprocessed volume format](preprocess/preprocessed-volume-format): What the resulting output file consists of.
+*  [Training set file format](train/training-set-file-format): The intermediate file containing information for training the segmenter model.
+*  [Trained model format](train/trained-model-format): What the resulting output model file consists of.
 
 # About the program
 

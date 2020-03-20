@@ -1,9 +1,15 @@
-A checkpoint file is a Python pickle file that contains information to be able to skip already finished stages in a command's process in case of a restart due to interruption. The pickle file uses protocol 2 and consists of a dictionary with the following structure:
+A checkpoint file is a Python pickle file that contains information to be able to skip already finished stages in a command's process in case of a restart due to interruption. The pickle file uses protocol 2 and consists of a dictionary with a structure like the one below:
 
 ```python
 {
-    'command name': {
-         'checkpoint name': 0
+    'command name 1': {
+        'checkpoint name 1': 0,
+        'checkpoint name 2': 0,
+        'checkpoint name 3': 243,
+    },
+    'command name 2': {
+        'checkpoint name 1': 0,
+        'checkpoint name 2': 0,
     }
 }
 ```
