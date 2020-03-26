@@ -4,10 +4,10 @@ This wiki provides information about the program together with user guides. The 
 
 # User guides
 
+For a general introduction to segmentation and how this program works you can see the [general information](general/general-information) page. For instructions on how to install the program you can see the [installation instructions](installation-instructions) page.
+
 The following links take you to explanations of the different commands and input formats of the program:
 
-*  [General information](general/general-information): General introduction to segmentation and how this program works.
-   *  [Log files](general/log-files): How commands keep a log of their activity in a text file.
 *  [Preprocess command](preprocess/preprocess-command): Preprocess the tomograph volume into a format that can be used by the other commands.
    *  [Volume format](preprocess/volume-format): What this command expects to see as a volume.
    *  [Preprocess configuration](preprocess/preprocess-configuration): How to configure the preprocess command.
@@ -18,6 +18,10 @@ The following links take you to explanations of the different commands and input
    *  [Evaluation result format](evaluate/evaluation-result-format): What the results consist of.
 *  [Segment command](segment/segment-command): Segment a volume using a trained segmentation model.
    *  [Segmented volume format](segment/segmented-volume-format): What the resulting segmentation consists of.
+
+The following links conern all commands:
+
+*  [Log files](general/log-files): How commands keep a log of their activity in a text file.
 
 # Technical documentation
 

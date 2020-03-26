@@ -15,3 +15,10 @@ The above figure illustrates what a training set looks like for the segmenter to
 Once a segmenter model is trained using the train command, it can then be used to automatically segment the whole volume (preprocessed) by outputting a directory of black and white slices for each label.
 
 ![Segmentation of volume.](slices_to_segments.png "Segmentation of volume.")
+
+# Further information
+
+*  [Log files](log-files)
+*  [Installation instructions](installation-instructions)
+*  [Checkpoint files](checkpoint-files) (technical)
+*  [Code glossary](code-glossary) (technical)
