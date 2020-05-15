@@ -4,7 +4,7 @@ This wiki provides information about the program together with user guides. The 
 
 # User guides
 
-For a general introduction to segmentation and how this program works you can see the [general information](general/general-information) page. For instructions on how to install the program you can see the [installation instructions](installation-instructions) page.
+For a general introduction to segmentation and how this program works you can see the [general information](general/general-information) page. For instructions on how to install the program you can see the [installation instructions](general/installation-instructions) page.
 
 The following links take you to explanations of the different commands and input formats of the program:
 
