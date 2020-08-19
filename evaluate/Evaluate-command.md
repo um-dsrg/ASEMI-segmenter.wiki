@@ -1,6 +1,6 @@
 # Description
 
-Evaluate the performance of a trained segmentation model using the intersection-over-union metric.
+Evaluate the performance of a trained segmentation model using the intersection-over-union metric and give error analysis data.
 
 # Overview diagram
 
@@ -10,46 +10,63 @@ Evaluate the performance of a trained segmentation model using the intersection-
 
 | Argument | Type | Description | Required? |
 | ------ | ------ | ------ | ------ |
-| `--model_fullfname` | full file name | Full file name (with path) to the model pickle file that was obtained from the train command (\*.pkl). | yes |
+| `--segmenter_fullfname` | full file name | Full file name (with path) to the segmenter pickle file that was obtained from the train command (\*.pkl). | yes |
 | `--preproc_volume_fullfname` | full file name | Full file name (with path) to the preprocessed volume data file (\*.hdf). | yes |
-| `--result_data_fullfname` | full file name | Full file name (with path) of the data file to store the preprocessed volume. | yes |
 | `--subvolume_dir` | directory | Directory of the subvolume that was labelled. | yes |
 | `--label_dirs` | list of directories | Space separated list of directories, each of which represents a label and contains the slices in `subvolume_dir` with the regions that are not part of the label being blacked out. | yes |
-| `--results_fullfname` | full file name | Full file name (with path) to the results text file to be created by this command (\*.txt). If left out then results will just be displayed. | no |
-| `--checkpoint_fullfname` | full file name | Full file name (with path) to the file that is used to let the command save its progress and continue from where it left off in case of interruption (\*.pkl). If left out then the command will run from beginning to end without saving any checkpoints. | no |
-| `--restart_checkpoint` | yes/no | Whether to skip what has already been completed according to the saved checkpoint file or not. | no (default=no) |
-| `--log_file_fullfname` | full file name | Full file name (with path) to the file that is used to store a log of what is displayed on screen (\*.txt). If left out then no log is kept. | no |
-| `--max_processes` | whole number | Maximum number of parallel processes to use. If left out then the maximum amount of processes is used. | no |
-| `--max_batch_memory` | fractional number | Maximum amount of gigabytes (1024^3 bytes) to allow for processing the volume in batches. If left out then the maximum amount of available memory is used. | no |
+| `--results_dir` | directory | Directory to the folder that will contain the results. | yes |
+| `--confusion_map_with_input_slice` | yes/no | Whether to use the input slice as a background for the confusion map. If false then the label colour of the label in question will be used. Default is yes. | no |
+| `--checkpoint_fullfname` | full file name | Full path to file that is used to let the process save its progress and continue from where it left off in case of interruption (\*.json). If left out then the process will run from beginning to end without saving any checkpoints. | no |
+| `--checkpoint_namespace` | string | Unique name for the group of checkpoints used by this command. | no |
+| `--restart_checkpoint` | yes/no | Whether to clear the checkpoints about this command from the checkpoint file and start afresh or not (default is no). | no |
+| `--log_file_fullfname` | full file name | Full path to file that is used to store a log of what is displayed on screen (\*.txt). | no |
+| `--max_processes_featuriser` | whole number | Maximum number of parallel processes to use concurrently whilst featurising (-1 to use maximum, default). | no |
+| `--max_processes_classifier` | whole number | Maximum number of parallel processes to use concurrently whilst classifying (-1 to use maximum, default). | no |
+| `--max_batch_memory` | fractional number | Maximum amount of GB to allow for processing the volume in batches (-1 to use maximum, default). | no |
+| `--use_gpu` | yes/no | Whether to use the GPU for computing features (default is no). | no |
+| `--print_output` | yes/no | Whether to output to the screen (default is yes). | no |
+| `--debug_mode` | yes/no | Whether to give full error messages (default is no). | no |
 
 # Command line example
 
 ```shell
 python bin/evaluate.py \
-    --model_fullfname "model.pkl" \
-    --preproc_volume_fullfname "full_volume.hdf" \
-    --subvolume_dir "/opt/local/test/subvolume" \
+    --segmenter_fullfname "output/train/segmenter.pkl" \
+    --preproc_volume_fullfname "output/preprocess/volume.hdf" \
+    --subvolume_dir "testing_set/subvolume" \
     --label_dirs \
-        "/opt/local/test/bones" \
-        "/opt/local/test/soft-part" \
-        "/opt/local/test/teeth" \
-        "/opt/local/test/textiles" \
-        "/opt/local/test/vegetal" \
-        "/opt/local/test/air" \
-    --results_fullfname "results.txt" \
-    --max_processes 8 \
-    --max_batch_memory 0.1
+        "testing_set/labels/air" \
+        "testing_set/labels/tissues" \
+        "testing_set/labels/bones" \
+    --results_dir "output/evaluate" \
+    --confusion_map_with_input_slice "yes" \
+    --checkpoint_fullfname "output/checkpoint.json" \
+    --log_file_fullfname "output/log.txt" \
+    --max_processes_featuriser 4 \
+    --max_processes_classifier 4 \
+    --max_batch_memory 1.0 \
+    --use_gpu "no"
 ```
 
 # Stages
 
-| \# | Log message | Description | Checkpointable? |
+| \# | Log message | Description |
+| ------ | ------ | ------ |
+| 1 | Loading data | Load input data, validate it, and initialise the checkpoint and hash function. |
+| 2 | Hashing subvolume slices | Create hash vectors for each subvolume slice. |
+| 3 | Constructing labels dataset | Load all the labels from the given dataset. |
+| 4 | Evaluating | Create the results file and evaluate each slice in the dataset. |
+
+# Checkpoints
+
+| \# | Checkpoint name | In stage | Description |
 | ------ | ------ | ------ | ------ |
-| 1 | Loading inputs | Load input data, validate it, and initialise the checkpoint and hash function. | no |
-| 2 | Hashing subvolume slices | Create hash vectors for each subvolume slice. | no |
-| 3 | Constructing labels dataset | Load all the labels from the given dataset. | no |
-| 4 | Evaluating | Create the results file and evaluate each slice in the dataset. | yes (each slice) |
+| 1 | create_results_file | 4 | Empty results file has been created and should not be overwritten with a new one. |
+| 2 | evaluation_prog | 4 | The number of slices of the subvolume that have been evaluated. |
+| 3 | conclude | 4 | The concluding row has been added to the results file. |
+| 4 | global_confusion_matrix | 4 | The global confusion matrix has been computed and saved. |
+| 5 | overall | 4 | The process has been completed and does not need to be repeated. |
 
 # Further information
 
-*  [Evaluation result format](evaluation-result-format)
+*  [Evaluation result format](evaluate/evaluation-result-format)

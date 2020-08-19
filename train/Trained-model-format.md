@@ -2,7 +2,7 @@ Once the segmenter model is trained, a file is saved that can be used for segmen
 
 ```python
 {
-    'model': The trained sklearn classifier model,
+    'sklearn_model': The trained sklearn classifier model,
     'labels': [ 'label1', 'label2' ],
     'config': Train configuration dictionary
 }

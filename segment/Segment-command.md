@@ -10,36 +10,58 @@ Segment a volume using a train segmentation model.
 
 | Argument | Type | Description | Required? |
 | ------ | ------ | ------ | ------ |
-| `--model_fullfname` | full file name | Full file name (with path) to the model pickle file that was obtained from the train command (\*.pkl). | yes |
+| `--segmenter_fullfname` | full file name | Full file name (with path) to the model pickle file that was obtained from the train command (\*.pkl). | yes |
 | `--preproc_volume_fullfname` | full file name | Full file name (with path) to the preprocessed volume data file (\*.hdf). | yes |
-| `--soft_segmentation` | yes/no | Whether to output greyscale images as segmented slices showing a probability of each voxel belonging to the label (default) or to output a pure binary mask (darkest value meaning 'not part of label' and brightest being 'part of label'). | no (default=yes) |
+| `--config_fullfname` | full file name | Full path to configuration file specifying how to segment the volume (\*.json). | yes |
 | `--results_dir` | directory | Directory to contain results which will consist of a directory for each label. | yes |
-| `--checkpoint_fullfname` | full file name | Full file name (with path) to the file that is used to let the command save its progress and continue from where it left off in case of interruption (\*.pkl). If left out then the command will run from beginning to end without saving any checkpoints. | no |
-| `--restart_checkpoint` | yes/no | Whether to skip what has already been completed according to the saved checkpoint file or not. | no (default=no) |
-| `--log_file_fullfname` | full file name | Full file name (with path) to the file that is used to store a log of what is displayed on screen (\*.txt). If left out then no log is kept. | no |
-| `--max_processes` | whole number | Maximum number of parallel processes to use. If left out then the maximum amount of processes is used. | no |
-| `--max_batch_memory` | fractional number | Maximum amount of gigabytes (1024^3 bytes) to allow for processing the volume in batches. If left out then the maximum amount of available memory is used. | no |
+| `--label_names_fullfname` | full file name | Full path to text file to create with names of labels (*.txt). If left out then no file will be created. | no |
+| `--slice_indexes` | space separated numbers | The individual slice indexes (1-based) to segment in the volume. If this is used then `--slice_range` cannot be used. | no |
+| `--slice_range` | two space separated numbers | The range of slice indexes (1-based) to segment in the volume (both inclusive). If this is used then `--slice_indexes` cannot be used. | no |
+| `--checkpoint_fullfname` | full file name | Full path to file that is used to let the process save its progress and continue from where it left off in case of interruption (\*.json). If left out then the process will run from beginning to end without saving any checkpoints. | no |
+| `--checkpoint_namespace` | string | Unique name for the group of checkpoints used by this command. | no |
+| `--restart_checkpoint` | yes/no | Whether to clear the checkpoints about this command from the checkpoint file and start afresh or not (default is no). | no |
+| `--log_file_fullfname` | full file name | Full path to file that is used to store a log of what is displayed on screen (\*.txt). | no |
+| `--max_processes_featuriser` | whole number | Maximum number of parallel processes to use concurrently whilst featurising (-1 to use maximum, default). | no |
+| `--max_processes_classifier` | whole number | Maximum number of parallel processes to use concurrently whilst classifying (-1 to use maximum, default). | no |
+| `--max_batch_memory` | fractional number | Maximum amount of GB to allow for processing the volume in batches (-1 to use maximum, default). | no |
+| `--num_simultaneous_slices` | whole number | The number of adjacent slices to process together (default is 1). | no |
+| `--use_gpu` | yes/no | Whether to use the GPU for computing features (default is no). | no |
+| `--print_output` | yes/no | Whether to output to the screen (default is yes). | no |
+| `--debug_mode` | yes/no | Whether to give full error messages (default is no). | no |
 
 # Command line example
 
 ```shell
 python bin/segment.py \
-    --model_fullfname "model.pkl" \
-    --preproc_volume_fullfname "full_volume.hdf" \
-    --results_dir "segmentation" \
-    --checkpoint_fullfname "checkpoint.pkl" \
-    --log_file_fullfname "log.txt" \
-    --max_processes 8 \
-    --max_batch_memory 0.1
+    --segmenter_fullfname "output/train/segmenter.pkl" \
+    --preproc_volume_fullfname "output/preprocess/volume.hdf" \
+    --config_fullfname "configs/segment_config.json" \
+    --results_dir "output/segment" \
+    --label_names_fullfname "output/segment/labels.txt" \
+    --checkpoint_fullfname "output/checkpoint.json" \
+    --log_file_fullfname "output/log.txt" \
+    --max_processes_featuriser 4 \
+    --max_processes_classifier 4 \
+    --max_batch_memory 1.0 \
+    --num_simultaneous_slices 6 \
+    --use_gpu "no"
 ```
 
 # Stages
 
-| \# | Log message | Description | Checkpointable? |
+| \# | Log message | Description |
+| ------ | ------ | ------ |
+| 1 | Loading data | Load input data, validate it, and initialise the checkpoint. |
+| 2 | Segmenting | Segment each slice in the preprocessed volume or the specified slices if given. |
+
+# Checkpoints
+
+| \# | Checkpoint name | In stage | Description |
 | ------ | ------ | ------ | ------ |
-| 1 | Loading inputs | Load input data, validate it, and initialise the checkpoint. | no |
-| 2 | Segmenting | Segment each slice in the preprocessed volume. | yes (each iteration) |
+| 1 | segment | 2 | All slices were segmented. |
+| 2 | segment_prog | 2 | The number of slices which were segmented. |
+| 3 | overall | 2 | The process has been completed and does not need to be repeated.  |
 
 # Further information
 
-*  [Segmented volume format](segmented-volume-format)
+*  [Segmented volume format](segment/segmented-volume-format)

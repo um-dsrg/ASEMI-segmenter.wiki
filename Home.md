@@ -1,3 +1,5 @@
+Documentation is for version 0.71.
+
 ASEMI Segmenter is a program for automatically segmenting different materials in a 3D tomograph such as bones, textiles, air, and so on. It works by learning what each different material looks like from a few manually segmented slices in the volume, followed by automatically applying what was learned from the manually segmented slices on the rest of the volume.
 
 This wiki provides information about the program together with user guides. The program can be either used as a stand alone command line program or as a Python library.

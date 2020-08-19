@@ -1,4 +1,6 @@
-Preprocessing performs 3 functions: turning a stack of images into a 3D array, downscaling the array by half for a number of times, and producing a hash of each slice for searching. The 3 functions can be configured using either a JSON file or a Python dictionary (programmatically). Here is an example of a preprocess configuration:
+Preprocessing performs 3 functions: turning a stack of images into a 3D array, downscaling the array by half for a number of times, and producing a hash of each slice for searching. The 3 functions can be configured using either a JSON file or a Python dictionary (programmatically).
+
+Here is an example of a preprocess configuration:
 
 ```json
 {
@@ -28,17 +30,17 @@ All of these arrays are stored in the preprocessed volume file. If a side of a v
 
 # downsample_filter
 
-Resizing an image to half its size is not simply a matter of dropping every second pixel. The image needs to first be filtered so that each pixel is replaced by an average of the pixels around it. That way, after dropping every second pixel, the resulting will still have some information about the missing pixels. The same goes for 3D volumes. It is possible to say how the averaging is to be carried out in this configuration option by choosing a filter and setting its parameters. The following are the available filters:
+Resizing an image to half its size is not simply a matter of dropping every second pixel. The image needs to first be filtered so that each pixel is replaced by an average of the pixels around it. That way, after dropping every second pixel, the result will still have some information about the missing pixels. The same goes for 3D volumes. It is possible to say how the averaging is to be carried out in this configuration option by choosing a filter and setting its parameters. The following are the available filters:
 
 | type | description | parameters |
 | ------ | ------ | ------ |
 | `gaussian` | Average calculated using a Gaussian distribution for weighting. | `sigma` is a floating point number controlling how wide the Gaussian bell curve should be. The wider it is, the more neighbouring voxels are averaged together which makes the whole process slower. |
-| null | No filtering, just decimation. | None. |
+| `none` | No filtering, just decimation. | None. |
 
 # hash_function
 
-The hash function is used to convert a whole image into an array consisting of a handful of numbers called a hash. Given two images, you can check how similar the two image are but comparing the numbers of their hashes. This allows one to find the most similar slice in a volume to a given query image by representing all the slices as hashes that can fit in memory and comparing the hash of the query image to the hashes in memory, which is fast. The comparison is made using Manhattan distance. It is possible to say what hash function to use in this configuration option by choosing a hash function and setting its parameters. The following are the available filters:
+The hash function is used to convert a whole image into an array consisting of a handful of numbers called a hash. Given two images, you can check how similar the two images are by comparing the numbers of their hashes. This allows one to find the most similar slice in a volume to a given query image by representing all the slices as hashes that can fit in memory and comparing the hash of the query image to the hashes in memory, which is fast. The comparison is made using Manhattan distance. It is possible to say what hash function to use in this configuration option by choosing a hash function and setting its parameters. The following are the available filters:
 
 | type | description | parameters |
 | ------ | ------ | ------ |
-| `random_indexing` | Random indexing consists of flattening the image into a 1D vector which is then multiplied by a matrix, the result of which would be the hash. The matrix would be mostly zeros with a few 1s and -1s. | `hash_size` is an integer controlling the size of the hash vector. Larger hashes are more likely to work well but also require more memory and more time to compare vectors. |
+| `random_indexing` | Random indexing consists of flattening the image into a 1D vector which is then multiplied by a matrix, the result of which would be the hash. The matrix would be mostly zeros (about 95% of the matrix) with a few randomly placed 1s and -1s. | `hash_size` is an integer controlling the size of the hash vector. Larger hashes are more likely to work well but also require more memory and more time to compare vectors. |
