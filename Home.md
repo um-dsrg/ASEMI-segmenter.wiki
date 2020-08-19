@@ -19,6 +19,7 @@ The following links take you to explanations of the different commands and input
 *  [Evaluate command](evaluate/evaluate-command): Evaluate the trained segmenter using manually labelled slices as reference.
    *  [Evaluation result format](evaluate/evaluation-result-format): What the results consist of.
 *  [Segment command](segment/segment-command): Segment a volume using a trained segmentation model.
+   *  [Segment configuration](segment/segment-configuration): How to configure the segment command.
    *  [Segmented volume format](segment/segmented-volume-format): What the resulting segmentation consists of.
 
 The following links conern all commands:

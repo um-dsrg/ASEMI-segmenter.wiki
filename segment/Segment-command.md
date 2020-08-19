@@ -64,4 +64,5 @@ python bin/segment.py \
 
 # Further information
 
+*  [Segment configuration](segment/segment-configuration)
 *  [Segmented volume format](segment/segmented-volume-format)
