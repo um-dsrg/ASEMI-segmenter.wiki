@@ -13,6 +13,9 @@ The following links take you to explanations of the different commands and input
 *  [Preprocess command](preprocess/preprocess-command): Preprocess the tomograph volume into a format that can be used by the other commands.
    *  [Volume format](preprocess/volume-format): What this command expects to see as a volume.
    *  [Preprocess configuration](preprocess/preprocess-configuration): How to configure the preprocess command.
+*  [Analyse data command](analyse-data/analyse-data-command): Get information about a data set.
+   *  [Data analysis result format](analyse-data/data-analysis-result-format): What results consist of.
+   *  [Data analysis configuration](analyse-data/data-analysis-configuration): How to configure the data analysis command.
 *  [Train command](train/train-command): Train the segmenter using examples of manually labelled slices from the volume.
    *  [Dataset format](train/dataset-format): What this command expects to see in manually labelled slices.
    *  [Train configuration](train/train-configuration): How to configure the train command.
