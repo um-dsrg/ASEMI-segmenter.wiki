@@ -19,7 +19,7 @@ Segment a volume using a train segmentation model.
 | `--slice_range` | two space separated numbers | The range of slice indexes (1-based) to segment in the volume (both inclusive). If this is used then `--slice_indexes` cannot be used. | no |
 | `--checkpoint_fullfname` | full file name | Full path to file that is used to let the process save its progress and continue from where it left off in case of interruption (\*.json). If left out then the process will run from beginning to end without saving any checkpoints. | no |
 | `--checkpoint_namespace` | string | Unique name for the group of checkpoints used by this command. | no |
-| `--restart_checkpoint` | yes/no | Whether to clear the checkpoints about this command from the checkpoint file and start afresh or not (default is no). | no |
+| `--reset_checkpoint` | yes/no | Whether to clear the checkpoints about this command from the checkpoint file and start afresh or not (default is no). | no |
 | `--log_file_fullfname` | full file name | Full path to file that is used to store a log of what is displayed on screen (\*.txt). | no |
 | `--max_processes_featuriser` | whole number | Maximum number of parallel processes to use concurrently whilst featurising (-1 to use maximum, default). | no |
 | `--max_processes_classifier` | whole number | Maximum number of parallel processes to use concurrently whilst classifying (-1 to use maximum, default). | no |

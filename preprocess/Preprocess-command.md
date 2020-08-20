@@ -15,7 +15,7 @@ Preprocess a directory of slice images into a single volume file that can be use
 | `--result_data_fullfname` | full file name | Full path of data file to store the preprocessed volume. | yes |
 | `--checkpoint_fullfname` | full file name | Full path to file that is used to let the process save its progress and continue from where it left off in case of interruption (\*.json). If left out then the process will run from beginning to end without saving any checkpoints. | no |
 | `--checkpoint_namespace` | string | Unique name for the group of checkpoints used by this command. | no |
-| `--restart_checkpoint` | yes/no | Whether to clear the checkpoints about this command from the checkpoint file and start afresh or not (default is no). | no |
+| `--reset_checkpoint` | yes/no | Whether to clear the checkpoints about this command from the checkpoint file and start afresh or not (default is no). | no |
 | `--log_file_fullfname` | full file name | Full path to file that is used to store a log of what is displayed on screen (\*.txt). | no |
 | `--max_processes` | whole number | Maximum number of parallel processes to use (-1 to use maximum, default). | no |
 | `--max_batch_memory` | fractional number | Maximum amount of GB to allow for processing the volume in batches (-1 to use maximum, default). | no |
