@@ -1,10 +1,10 @@
 # Description
 
-Evaluate the performance of a trained segmentation model using the intersection-over-union metric and give error analysis data.
+Analyse a dataset.
 
 # Overview diagram
 
-![Evaluate command overview diagram](evaluate.png "Evaluate command overview diagram.")
+![Analyse data command overview diagram](analyse_data.png "Analyse data command overview diagram.")
 
 # Command arguments
 
