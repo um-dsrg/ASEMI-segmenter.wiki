@@ -30,7 +30,7 @@ Evaluate the performance of a trained segmentation model using the intersection-
 # Command line example
 
 ```shell
-python bin/evaluate.py \
+python ASEMI-segmenter/Python/asemi_segmenter/bin/evaluate.py \
     --segmenter_fullfname "output/train/segmenter.pkl" \
     --preproc_volume_fullfname "output/preprocess/volume.hdf" \
     --subvolume_dir "testing_set/subvolume" \

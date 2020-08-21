@@ -32,7 +32,7 @@ Segment a volume using a train segmentation model.
 # Command line example
 
 ```shell
-python bin/segment.py \
+python ASEMI-segmenter/Python/asemi_segmenter/bin/segment.py \
     --segmenter_fullfname "output/train/segmenter.pkl" \
     --preproc_volume_fullfname "output/preprocess/volume.hdf" \
     --config_fullfname "configs/segment_config.json" \

@@ -26,7 +26,7 @@ Analyse a dataset.
 # Command line example
 
 ```shell
-python bin/analyse_data.py \
+python ASEMI-segmenter/Python/asemi_segmenter/bin/analyse_data.py \
     --subvolume_dir "training_set/subvolume" \
     --label_dirs \
         "training_set/labels/air" \
