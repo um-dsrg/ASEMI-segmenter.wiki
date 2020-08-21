@@ -16,6 +16,8 @@ The following links take you to explanations of the different commands and input
 *  [Analyse data command](analyse-data/analyse-data-command): Get information about a data set.
    *  [Data analysis result format](analyse-data/data-analysis-result-format): What results consist of.
    *  [Data analysis configuration](analyse-data/data-analysis-configuration): How to configure the data analysis command.
+*  [Tune command](tune/tune-command): Search for a train configuration that works on a particular dataset.
+   *  [Tune configuration](tune/tune-configuration): How to configure the tune command.
 *  [Train command](train/train-command): Train the segmenter using examples of manually labelled slices from the volume.
    *  [Dataset format](train/dataset-format): What this command expects to see in manually labelled slices.
    *  [Train configuration](train/train-configuration): How to configure the train command.
@@ -35,6 +37,7 @@ The following links conern all commands:
 *  [Preprocessed volume format](preprocess/preprocessed-volume-format): What the resulting output file consists of.
 *  [Training set file format](train/training-set-file-format): The intermediate file containing information for training the segmenter model.
 *  [Trained model format](train/trained-model-format): What the resulting output model file consists of.
+*  [Features table file format](tune/features-table-file-format): What the feature cache table consists of.
 
 # About the program
 
