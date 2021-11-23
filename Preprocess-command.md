@@ -1,6 +1,7 @@
 # Description
 
-Preprocess a directory of slice images into a single volume file that can be used by the other commands.
+Preprocess a directory of slice images into a single volume file that can
+be used by the other commands.
 
 # Overview diagram
 

@@ -1,12 +1,28 @@
 # Description
 
-Search for a train configuration that works well on a given dataset. Finding the right hyperparameters to use for training a segmenter is not easy and this command was created to assist with that.
+Search for a train configuration that works well on a given dataset. Finding
+the right hyperparameters to use for training a segmenter is not easy and
+this command was created to assist with that.
 
-The way this works is by repeatedly trying different configuration values, creating a segmenter model using those values, training the segmenter on a given training dataset, testing the trained segmenter on a given evaluation dataset, and recording the performance of the segmenter on the evaluation dataset. After a number of iterations, the values that resulted in the best performing segmenter are saved for use by the train command. Performance is measured as the global accuracy of the predicted segmentations.
+The way this works is by repeatedly trying different configuration values,
+creating a segmenter model using those values, training the segmenter on a
+given training dataset, testing the trained segmenter on a given evaluation
+dataset, and recording the performance of the segmenter on the evaluation
+dataset. After a number of iterations, the values that resulted in the best
+performing segmenter are saved for use by the train command. Performance is
+measured as the global accuracy of the predicted segmentations.
 
 The search consists of two phases: A global phase and a local phase.
-*  The global phase samples completely random hyperparameter values. This is repeated for a number of iterations and each time a completely unique hyperparameter set is selected. If the program is unable to find a new hyperparameter set after a fixed amount of seconds then this phase ends at that point.
-*  The local phase comes after the global phase and this will take the best hyperparameter set found up to now (from both those found in the global and local phase) and randomly changes a single value. This is to fine tune the hyperparameter set. Again, this is repeated for a number of iterations or if a new hyperparameter set is not found within a fixed amount of seconds.
+* The global phase samples completely random hyperparameter values. This
+is repeated for a number of iterations and each time a completely unique
+hyperparameter set is selected. If the program is unable to find a new
+hyperparameter set after a fixed amount of seconds then this phase ends at
+that point.
+* The local phase comes after the global phase and this will take the best
+hyperparameter set found up to now (from both those found in the global and
+local phase) and randomly changes a single value. This is to fine tune the
+hyperparameter set. Again, this is repeated for a number of iterations or
+if a new hyperparameter set is not found within a fixed amount of seconds.
 
 # Overview diagram
 

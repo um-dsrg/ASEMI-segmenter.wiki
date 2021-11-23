@@ -1,6 +1,7 @@
 # Description
 
-Evaluate the performance of a trained segmentation model using the intersection-over-union metric and give error analysis data.
+Evaluate the performance of a trained segmentation model using the
+intersection-over-union metric and give error analysis data.
 
 # Overview diagram
 

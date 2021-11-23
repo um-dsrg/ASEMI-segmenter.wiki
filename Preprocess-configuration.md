@@ -1,4 +1,7 @@
-Preprocessing performs 3 functions: turning a stack of images into a 3D array, downscaling the array by half for a number of times, and producing a hash of each slice for searching. The 3 functions can be configured using either a JSON file or a Python dictionary (programmatically).
+Preprocessing performs 3 functions: turning a stack of images into a 3D
+array, downscaling the array by half for a number of times, and producing
+a hash of each slice for searching. The 3 functions can be configured using
+either a JSON file or a Python dictionary (programmatically).
 
 Here is an example of a preprocess configuration:
 
@@ -22,15 +25,25 @@ Here is an example of a preprocess configuration:
 
 # num_downsamples
 
-This is the number of times to downsample the volume by half, with each intermediate downsample being kept. For example, if your volume is 16x16x16 and `num_downsamples` is 2 then you would end up with 3 versions of the volume:
+This is the number of times to downsample the volume by half, with each
+intermediate downsample being kept. For example, if your volume is 16x16x16
+and `num_downsamples` is 2 then you would end up with 3 versions of the volume:
 *  The original 16x16x16 array (scale 0)
 *  The half sized 8x8x8 array (scale 1)
 *  The quarter sized 4x4x4 array (scale 2)
-All of these arrays are stored in the preprocessed volume file. If a side of a volume is not even, then the half of that side is rounded up. For example, if a volume is 7x6x9 then half the volume will be 4x3x5.
+All of these arrays are stored in the preprocessed volume file. If a side of
+a volume is not even, then the half of that side is rounded up. For example,
+if a volume is 7x6x9 then half the volume will be 4x3x5.
 
 # downsample_filter
 
-Resizing an image to half its size is not simply a matter of dropping every second pixel. The image needs to first be filtered so that each pixel is replaced by an average of the pixels around it. That way, after dropping every second pixel, the result will still have some information about the missing pixels. The same goes for 3D volumes. It is possible to say how the averaging is to be carried out in this configuration option by choosing a filter and setting its parameters. The following are the available filters:
+Resizing an image to half its size is not simply a matter of dropping every
+second pixel. The image needs to first be filtered so that each pixel is
+replaced by an average of the pixels around it. That way, after dropping
+every second pixel, the result will still have some information about the
+missing pixels. The same goes for 3D volumes. It is possible to say how the
+averaging is to be carried out in this configuration option by choosing a
+filter and setting its parameters. The following are the available filters:
 
 | type | description | parameters |
 | ------ | ------ | ------ |
@@ -39,7 +52,15 @@ Resizing an image to half its size is not simply a matter of dropping every seco
 
 # hash_function
 
-The hash function is used to convert a whole image into an array consisting of a handful of numbers called a hash. Given two images, you can check how similar the two images are by comparing the numbers of their hashes. This allows one to find the most similar slice in a volume to a given query image by representing all the slices as hashes that can fit in memory and comparing the hash of the query image to the hashes in memory, which is fast. The comparison is made using Manhattan distance. It is possible to say what hash function to use in this configuration option by choosing a hash function and setting its parameters. The following are the available filters:
+The hash function is used to convert a whole image into an array consisting
+of a handful of numbers called a hash. Given two images, you can check how
+similar the two images are by comparing the numbers of their hashes. This
+allows one to find the most similar slice in a volume to a given query
+image by representing all the slices as hashes that can fit in memory and
+comparing the hash of the query image to the hashes in memory, which is
+fast. The comparison is made using Manhattan distance. It is possible to say
+what hash function to use in this configuration option by choosing a hash
+function and setting its parameters. The following are the available filters:
 
 | type | description | parameters |
 | ------ | ------ | ------ |

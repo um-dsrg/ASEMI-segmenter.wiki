@@ -1,8 +1,13 @@
-The evaluate command outputs a whole directory with the results of the evaluation. The directory consists of the following:
+The evaluate command outputs a whole directory with the results of the
+evaluation. The directory consists of the following:
 
 # results.txt
 
-The results file is a tab seaprated utf-8 text file containing the results of the evaluation. The results are given in the form of a table that includes a header row, a row for every slice included in the evaluation dataset, and a concluding row at the bottom with global evaluation results. Below is an example of a results file:
+The results file is a tab seaprated utf-8 text file containing the results of
+the evaluation. The results are given in the form of a table that includes
+a header row, a row for every slice included in the evaluation dataset, and
+a concluding row at the bottom with global evaluation results. Below is an
+example of a results file:
 
 ```
 subvolume slice#	volume slice#	global iou	min iou	stddev iou	air iou	bones iou	tissues iou	featurisation duration (s)	prediction duration (s)	total duration (s)
@@ -22,11 +27,21 @@ The columns in the table are explained below:
 *  The second to last column is the duration of the classification process for the whole slice in seconds.
 *  The last column is the duration of the whole slice's process.
 
-Note that the last row uses -1 for slice numbers, the global score and label scores are with respect to the entire subvolume, minimum and standard deviation are for that particular row (not previous rows), and durations are the mean of the previous rows' durations.
+Note that the last row uses -1 for slice numbers, the global score and
+label scores are with respect to the entire subvolume, minimum and standard
+deviation are for that particular row (not previous rows), and durations
+are the mean of the previous rows' durations.
 
 # global_confusion_matrix.txt
 
-A confusion matrix file is a tab separated utf-8 text file containing a confusion matrix of how many pixels of a given label (according to the labelled dataset) were instead labelled as a different label by the segmenter. Only counts are given rather than percentages in order to avoid division by zero errors but the totals are also given to make it easy to compute percentages. Each row has a row total at the end and each column has a column total at the bottom as well as a total number of pixels in the bottom right corner. Below is an example of a confusion matrix file:
+A confusion matrix file is a tab separated utf-8 text file containing
+a confusion matrix of how many pixels of a given label (according to
+the labelled dataset) were instead labelled as a different label by the
+segmenter. Only counts are given rather than percentages in order to avoid
+division by zero errors but the totals are also given to make it easy to
+compute percentages. Each row has a row total at the end and each column
+has a column total at the bottom as well as a total number of pixels in the
+bottom right corner. Below is an example of a confusion matrix file:
 
 ```
 	true air	true bones	true tissues	total
@@ -36,28 +51,45 @@ predicted tissues	1682	580	25047	27309
 total	22364	4794	26827	53985
 ```
 
-Note how the columns tell you how a given label was predicted. For example in the above example, there were 22364 pixels that belong to the air label in total (according to the dataset) and 20678 of them were correctly predicted as air but 4 of them were incorrectly predicted as bones whilst 1682 of them were incorrectly predicted as tissues. This lets you know which labels are being frequently confused.
+Note how the columns tell you how a given label was predicted. For example in
+the above example, there were 22364 pixels that belong to the air label in
+total (according to the dataset) and 20678 of them were correctly predicted
+as air but 4 of them were incorrectly predicted as bones whilst 1682 of them
+were incorrectly predicted as tissues. This lets you know which labels are
+being frequently confused.
 
 # legend.tiff
 
-This is an image showing the different colours used to represent different labels (used in images in the evaluation output). The order of colours is always the same with the colour yellow always being used first and used to represent unlabelled pixels (pixels which were not labelled in the dataset).
+This is an image showing the different colours used to represent different
+labels (used in images in the evaluation output). The order of colours is
+always the same with the colour yellow always being used first and used to
+represent unlabelled pixels (pixels which were not labelled in the dataset).
 
 # slice_\*/confusion_map_\*.tiff
 
-Each slice and label in the dataset gets a confusion map, which is an image showing where the mistakes made in a given slice are. The background of the image can either be a solid colour or the input slice itself, depending on the `--confusion_map_with_input_slice` argument of the evaluate command. These images use colours shown in legend.tiff to indicate that a given pixel in the slice was mislabelled as a particular label.
+Each slice and label in the dataset gets a confusion map, which is an image
+showing where the mistakes made in a given slice are. The background of the
+image can either be a solid colour or the input slice itself, depending on the
+`--confusion_map_with_input_slice` argument of the evaluate command. These
+images use colours shown in legend.tiff to indicate that a given pixel in
+the slice was mislabelled as a particular label.
 
 # slice_\*/confusion_matrix.txt
 
-This is a confusion matrix for the given slice only. See information for global_confusion_matrix.txt for more information.
+This is a confusion matrix for the given slice only. See information for
+global_confusion_matrix.txt for more information.
 
 # slice_\*/input_slice_scale_\*.tiff
 
-This shows the greyscale input slice at a given scale. Only scales which are actually used in the features of the segmenter are shown.
+This shows the greyscale input slice at a given scale. Only scales which
+are actually used in the features of the segmenter are shown.
 
 # slice_\*/predicted_labels.tiff
 
-This shows how the given slice was segmented according to the segmenter output with colours matching those in legend.tiff.
+This shows how the given slice was segmented according to the segmenter
+output with colours matching those in legend.tiff.
 
 # slice_\*/true_labels.tiff
 
-This shows how the given slice should have been segmented according to the dataset with colours matching those in legend.tiff.
+This shows how the given slice should have been segmented according to the
+dataset with colours matching those in legend.tiff.

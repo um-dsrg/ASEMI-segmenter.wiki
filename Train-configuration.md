@@ -1,4 +1,9 @@
-Training makes use of 3 functions: turning a voxel in the volume into a vector of numbers called a feature vector, using a machine learning technique to learn to classify the feature vector into a label, and selecting which labelled voxels to use for training. These 3 functions can be configured using either a JSON file or a Python dictionary (programmatically). Here is an example of a train configuration:
+Training makes use of 3 functions: turning a voxel in the volume into a
+vector of numbers called a feature vector, using a machine learning technique
+to learn to classify the feature vector into a label, and selecting which
+labelled voxels to use for training. These 3 functions can be configured
+using either a JSON file or a Python dictionary (programmatically). Here is
+an example of a train configuration:
 
 ```json
 {
@@ -54,7 +59,11 @@ Training makes use of 3 functions: turning a voxel in the volume into a vector o
 
 # featuriser
 
-3D visual segmentation is a process of classifying each individual voxel in a volume. In order to be able to classify a voxel there needs to be some kind of information about the voxel available for use. This information comes in the form of a feature vector which is a list of numbers for each voxel. The following are the available featurisers:
+3D visual segmentation is a process of classifying each individual voxel in a
+volume. In order to be able to classify a voxel there needs to be some kind
+of information about the voxel available for use. This information comes in
+the form of a feature vector which is a list of numbers for each voxel. The
+following are the available featurisers:
 
 | type | description | parameters |
 | ------ | ------ | ------ |
@@ -65,7 +74,10 @@ Training makes use of 3 functions: turning a voxel in the volume into a vector o
 
 # classifier
 
-In order to determine what label a voxel belongs to after extracting its feature vector, a machine learning model for classification is needed. The Python module `sklearn` is used as an implementation of these classifiers. The following are the available classifiers:
+In order to determine what label a voxel belongs to after extracting its
+feature vector, a machine learning model for classification is needed. The
+Python module `sklearn` is used as an implementation of these classifiers. The
+following are the available classifiers:
 
 | type | description | parameters |
 | ------ | ------ | ------ |
@@ -77,6 +89,22 @@ In order to determine what label a voxel belongs to after extracting its feature
 
 # training_set
 
-In order to train the classifier, the feature vectors and associated labels of every voxel in the manually labelled training set must be loaded into memory. Prior to this they can be stored on disk in an intermediate HDF file, but for the actual training to happen they must be loaded in memory. To use all the labelled data, `sample_size_per_label` should be set to -1. If a positive number is used, then a random sample of labelled data is selected from each label with the amount from each label being the number set to `sample_size_per_label`. If less than this amount of labelled voxels are available for a given label, that label will only consist of all that is available. Even if all the data fits in memory, this has the advantage of balancing out the amount of data for each label.
+In order to train the classifier, the feature vectors and associated labels
+of every voxel in the manually labelled training set must be loaded into
+memory. Prior to this they can be stored on disk in an intermediate HDF file,
+but for the actual training to happen they must be loaded in memory. To use
+all the labelled data, `sample_size_per_label` should be set to -1. If a
+positive number is used, then a random sample of labelled data is selected
+from each label with the amount from each label being the number set to
+`sample_size_per_label`. If less than this amount of labelled voxels are
+available for a given label, that label will only consist of all that is
+available. Even if all the data fits in memory, this has the advantage of
+balancing out the amount of data for each label.
 
-The way the random selection works is by first randomly shuffle all the labelled data for a given label and then the amount of voxels to select is taken from the beginning of the list. It is possible to start the selection from later in the list by setting `samples_to_skip_per_label` which is a zero-based index through the list of voxels (for a given label). This is used to rotate through the shuffled data in order to experiment with different subsets of the data.
+The way the random selection works is by first randomly shuffle all the
+labelled data for a given label and then the amount of voxels to select is
+taken from the beginning of the list. It is possible to start the selection
+from later in the list by setting `samples_to_skip_per_label` which is
+a zero-based index through the list of voxels (for a given label). This
+is used to rotate through the shuffled data in order to experiment with
+different subsets of the data.

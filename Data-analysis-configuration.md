@@ -1,4 +1,7 @@
-The analyse data command is made to be compatible with the train command's dataset specification. This is achieved using a configuration file which specifies how to select a subset of pixels from a subvolume. Here is an example of a data analysis configuration:
+The analyse data command is made to be compatible with the train command's
+dataset specification. This is achieved using a configuration file which
+specifies how to select a subset of pixels from a subvolume. Here is an
+example of a data analysis configuration:
 
 ```json
 {
@@ -9,4 +12,5 @@ The analyse data command is made to be compatible with the train command's datas
 }
 ```
 
-See the training_set section of [Train configuration](train-configuration) for more information.
+See the training_set section of [Train configuration](train-configuration)
+for more information.

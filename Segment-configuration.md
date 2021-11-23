@@ -1,4 +1,7 @@
-Segmenting involves identifying a label for each label in a volume or set of slices. A configuration file can be used to specify how this is to be indictated. See [Segmented volume format](segmented-volume-format) for an explanation of the different output formats.
+Segmenting involves identifying a label for each label in a volume or set
+of slices. A configuration file can be used to specify how this is to be
+indictated. See [Segmented volume format](segmented-volume-format) for an
+explanation of the different output formats.
 
 Here is an example of a segment configuration:
 
@@ -13,7 +16,8 @@ Here is an example of a segment configuration:
 
 # soft_segmentation
 
-Can only be true when `as_masks` is true. It controls whether to output masks that are soft or hard.
+Can only be true when `as_masks` is true. It controls whether to output
+masks that are soft or hard.
 
 # as_masks
 
