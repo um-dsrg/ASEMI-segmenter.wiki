@@ -98,5 +98,5 @@ python ASEMI-segmenter/Python/asemi_segmenter/bin/tune.py \
 
 # Further information
 
-*  [Features table file format](tune/features-table-file-format) (technical)
-*  [Tune configuration](tune/tune-configuration)
+*  [Features table file format](features-table-file-format) (technical)
+*  [Tune configuration](tune-configuration)

@@ -75,7 +75,7 @@ python ASEMI-segmenter/Python/asemi_segmenter/bin/train.py \
 
 # Further information
 
-*  [Dataset format](train/dataset-format)
-*  [Train configuration](train/train-configuration)
-*  [Training set file format](train/training-set-file-format) (technical)
-*  [Trained model format](train/trained-model-format) (technical)
+*  [Dataset format](dataset-format)
+*  [Train configuration](train-configuration)
+*  [Training set file format](training-set-file-format) (technical)
+*  [Trained model format](trained-model-format) (technical)

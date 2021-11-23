@@ -64,5 +64,5 @@ python ASEMI-segmenter/Python/asemi_segmenter/bin/segment.py \
 
 # Further information
 
-*  [Segment configuration](segment/segment-configuration)
-*  [Segmented volume format](segment/segmented-volume-format)
+*  [Segment configuration](segment-configuration)
+*  [Segmented volume format](segmented-volume-format)

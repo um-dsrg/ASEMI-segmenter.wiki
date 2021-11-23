@@ -155,19 +155,19 @@ An object of variable names (can consist of letters and underscores) mapping to 
 
 # featuriser
 
-See the `featuriser` section of [Train configuration](train/train-configuration).
+See the `featuriser` section of [Train configuration](train-configuration).
 
 # classifier
 
-See the `classifier` section of [Train configuration](train/train-configuration).
+See the `classifier` section of [Train configuration](train-configuration).
 
 # training_set
 
-Specifies the training set dataset. See the `training_set` section of [Train configuration](train/train-configuration).
+Specifies the training set dataset. See the `training_set` section of [Train configuration](train-configuration).
 
 # evaluation_set
 
-Specifies the evaluation set dataset. See the `training_set` section of [Train configuration](train/train-configuration).
+Specifies the evaluation set dataset. See the `training_set` section of [Train configuration](train-configuration).
 
 # tuning
 

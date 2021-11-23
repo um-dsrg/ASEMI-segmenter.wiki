@@ -56,5 +56,5 @@ python ASEMI-segmenter/Python/asemi_segmenter/bin/analyse_data.py \
 
 # Further information
 
-*  [Data analysis result format](analyse-data/data-analysis-result-format)
-*  [Data analysis configuration](analyse-data/data-analysis-configuration)
+*  [Data analysis result format](data-analysis-result-format)
+*  [Data analysis configuration](data-analysis-configuration)

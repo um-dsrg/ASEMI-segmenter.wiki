@@ -18,7 +18,7 @@ Once a segmenter model is trained using the train command, it can then be used t
 
 # Further information
 
-*  [Log files](general/log-files)
-*  [Installation instructions](general/installation-instructions)
-*  [Checkpoint files](general/checkpoint-files) (technical)
-*  [Code glossary](general/code-glossary) (technical)
+*  [Log files](log-files)
+*  [Installation instructions](installation-instructions)
+*  [Checkpoint files](checkpoint-files) (technical)
+*  [Code glossary](code-glossary) (technical)

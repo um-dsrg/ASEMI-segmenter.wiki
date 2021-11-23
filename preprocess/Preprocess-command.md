@@ -58,6 +58,6 @@ python ASEMI-segmenter/Python/asemi_segmenter/bin/preprocess.py \
 
 # Further information
 
-*  [Volume format](train/volume-format)
-*  [Preprocess configuration](train/preprocess-configuration)
-*  [Preprocessed volume format](train/preprocessed-volume-format) (technical)
+*  [Volume format](volume-format)
+*  [Preprocess configuration](preprocess-configuration)
+*  [Preprocessed volume format](preprocessed-volume-format) (technical)

@@ -9,4 +9,4 @@ The analyse data command is made to be compatible with the train command's datas
 }
 ```
 
-See the training_set section of [Train configuration](train/train-configuration) for more information.
+See the training_set section of [Train configuration](train-configuration) for more information.

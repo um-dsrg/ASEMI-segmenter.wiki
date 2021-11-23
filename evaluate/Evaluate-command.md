@@ -69,4 +69,4 @@ python ASEMI-segmenter/Python/asemi_segmenter/bin/evaluate.py \
 
 # Further information
 
-*  [Evaluation result format](evaluate/evaluation-result-format)
+*  [Evaluation result format](evaluation-result-format)

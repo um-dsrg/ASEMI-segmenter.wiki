@@ -1,4 +1,4 @@
-Segmenting involves identifying a label for each label in a volume or set of slices. A configuration file can be used to specify how this is to be indictated. See [Segmented volume format](segment/segmented-volume-format) for an explanation of the different output formats.
+Segmenting involves identifying a label for each label in a volume or set of slices. A configuration file can be used to specify how this is to be indictated. See [Segmented volume format](segmented-volume-format) for an explanation of the different output formats.
 
 Here is an example of a segment configuration:
 
