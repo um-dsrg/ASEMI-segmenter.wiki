@@ -8,6 +8,7 @@ labels are covered among at least one of the subvolume slices. The more
 diversity among the slices, the better. The file names of these slices are
 not important as the corresponding slice in the full volume will be found
 based on the content of the image (using a hash function).
+
 * Label directory: This is a directory that represents a particular label
 to be segmented. There will be as many of these directories as there are
 labels and there cannot be more than 254 labels in total. Each of these
